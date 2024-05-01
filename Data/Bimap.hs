@@ -9,6 +9,8 @@ An implementation of bidirectional maps between values of two
 key types. A 'Bimap' is essentially a bijection between subsets of
 its two argument types.
 
+For a strict variant of 'Bimap', consider the "Data.Bimap.Strict" module.
+
 Each element of the left-hand type is associated with an element
 of the right-hand type, and vice-versa, such that the two mappings
 are inverses. Deleting an element will cause its twin to be deleted,
