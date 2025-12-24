@@ -246,10 +246,9 @@ deleteE :: (Ord a, Ord b)
        => Either a b -> Bimap a b -> Bimap a b
 deleteE e (MkBimap left right) =
     MkBimap
-        (perhaps M.delete x  left)
-        (perhaps M.delete y  right)
+        (maybe id M.delete x  left)
+        (maybe id M.delete y  right)
     where
-    perhaps = maybe id
     x = either Just (`M.lookup` right) e
     y = either (`M.lookup` left) Just  e
 
